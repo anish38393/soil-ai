@@ -1,0 +1,60 @@
+flowchart TD
+    %% User interface
+    subgraph Frontend [React Frontend Web App]
+        chatbot_ui[n8n Chatbot Interface]
+        UI[User Dashboard]
+        Form[Soil Input Form]
+        Charts[Data Visualization]
+        User([Farmer / User]) --> UI
+        User --> chatbot_ui
+        UI <--> Form
+        UI <--> Charts
+    end
+    
+    %% External Services
+    subgraph External [External Services & Workflows]
+        WeatherAPI([Weather API])
+        n8n[n8n Automation Engine]
+    end
+
+    %% API Layer
+    subgraph Backend [Node.js / Express Backend]
+        API_Gateway[Express REST API]
+        SoilLogic[Soil Health Logic]
+        FertilizerLogic[Fertilizer Logic]
+        TipsLogic[Sustainability Logic]
+        
+        API_Gateway --> SoilLogic
+        API_Gateway --> FertilizerLogic
+        API_Gateway --> TipsLogic
+    end
+
+    %% ML Layer
+    subgraph ML_Pipeline [Python Machine Learning Pipeline]
+        PredictEngine[predict.py Engine]
+        CropModel[(RandomForestClassifier)]
+        YieldModel[(RandomForestRegressor)]
+        
+        PredictEngine -.-> |Loads| CropModel
+        PredictEngine -.-> |Loads| YieldModel
+    end
+
+    %% Data Storage Layer
+    subgraph Storage [File System Storage]
+        CSV[(CSV Datasets)]
+        PKL[(.pkl Trained Models)]
+    end
+
+    %% Connections
+    chatbot_ui <-->|Webhooks / API| n8n
+    n8n <--> |Queries| API_Gateway
+    
+    Form == "JSON HTTP POST" ==> API_Gateway
+    API_Gateway == "child_process via CLI" ==> PredictEngine
+    
+    %% Weather Integration
+    API_Gateway -.-> |Fetches Climate Data| WeatherAPI
+    Form -.-> |Or Frontend Fetch| WeatherAPI
+    
+    Backend -.-> |Reads Data| CSV
+    ML_Pipeline -.-> |Reads Weights| PKL

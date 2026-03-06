@@ -1,0 +1,7 @@
+soil_type,required_n,required_p,required_k,ideal_ph,ideal_moisture
+Alluvial,40,20,20,6.5,45
+Black,30,15,25,7.0,40
+Red,20,10,15,6.0,30
+Laterite,15,10,10,5.5,35
+Arid,10,5,10,7.5,15
+Mountain,45,25,20,6.0,50

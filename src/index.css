@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 30% 97%;
+    --foreground: 150 25% 12%;
+
+    --card: 40 25% 99%;
+    --card-foreground: 150 25% 12%;
+
+    --popover: 40 25% 99%;
+    --popover-foreground: 150 25% 12%;
+
+    --primary: 142 45% 32%;
+    --primary-foreground: 40 30% 97%;
+
+    --secondary: 36 60% 90%;
+    --secondary-foreground: 30 40% 20%;
+
+    --muted: 40 20% 93%;
+    --muted-foreground: 150 10% 45%;
+
+    --accent: 36 70% 55%;
+    --accent-foreground: 30 50% 12%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 40 30% 97%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 142 45% 32%;
+
+    --radius: 0.75rem;
+
+    --soil-good: 142 50% 40%;
+    --soil-moderate: 36 70% 50%;
+    --soil-poor: 0 65% 50%;
+
+    --chart-nitrogen: 210 60% 50%;
+    --chart-phosphorus: 280 50% 55%;
+    --chart-potassium: 36 70% 50%;
+    --chart-ph: 142 45% 40%;
+    --chart-moisture: 200 70% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 150 20% 8%;
+    --foreground: 40 20% 92%;
+    --card: 150 18% 11%;
+    --card-foreground: 40 20% 92%;
+    --popover: 150 18% 11%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 142 45% 42%;
+    --primary-foreground: 150 20% 8%;
+    --secondary: 30 30% 18%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 150 15% 16%;
+    --muted-foreground: 40 15% 55%;
+    --accent: 36 60% 45%;
+    --accent-foreground: 40 20% 92%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 150 15% 18%;
+    --input: 150 15% 18%;
+    --ring: 142 45% 42%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'DM Serif Display', serif;
+  }
+}
+
+/* PDF Print styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .hidden-print-show,
+  .hidden-print-show * {
+    visibility: visible;
+  }
+
+  .hidden-print-show {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    display: block !important;
+  }
+}
+
+@media screen {
+  .hidden-print-show {
+    display: none !important;
+  }
+}

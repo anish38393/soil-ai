@@ -1,0 +1,4 @@
+sample_id,nitrogen,phosphorus,potassium,ph,moisture,condition
+1,45,25,20,6.5,40,good
+2,15,10,12,5.2,15,poor
+3,60,40,35,7.8,65,moderate

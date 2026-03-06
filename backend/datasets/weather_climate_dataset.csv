@@ -1,0 +1,9 @@
+region,avg_temp,avg_rainfall,season
+North,25,600,kharif
+North,15,200,rabi
+South,30,1000,kharif
+South,28,800,rabi
+East,28,1200,kharif
+East,22,400,rabi
+West,30,400,kharif
+West,25,100,rabi
